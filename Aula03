@@ -1,0 +1,29 @@
+-- Exemplo 1: Listar uma amostra de 5 entregadores cadastrados.
+select 
+entregador_id,
+nome,
+data_inicio
+from `EntregaJa.entregadores`
+order by data_inicio asc
+limit 5;
+
+-- Exemplo 2: Listar todas as categorias de itens únicas.
+select distinct 
+categoria_item
+from `EntregaJa.itens`;
+
+-- Exemplo 3: Listar entregadores ordenados pela data de início (mais recente primeiro).
+select 
+entregador_id,
+nome,
+data_inicio
+from `EntregaJa.entregadores`
+order by data_inicio desc, nome asc;
+
+-- Exemplo 4: Listar itens ordenados alfabeticamente por categoria.
+select  
+item_id,
+nome_item,
+categoria_item
+from `EntregaJa.itens`
+order by categoria_item;
