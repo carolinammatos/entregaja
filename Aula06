@@ -1,0 +1,87 @@
+---------------------------------------------------------
+--OPERADORES ARITMÉTICOS
+---------------------------------------------------------
+-- Exemplo 1: Calcular o valor total de cada item no pedido (quantidade + preço unitário)
+
+select
+pedido_item_id,
+quantidade,
+preco_unitario,
+quantidade * preco_unitario as valor_total
+from `EntregaJa.pedido_itens`;
+
+-- Exemplo 2: Calcular a taxa de entrega por minuto (taxa / tempo de entrega)
+
+select
+pedido_id,
+taxa_entrega,
+tempo_entrega_min,
+round(taxa_entrega / tempo_entrega_min, 2) as taxa_por_minuto --round é para arredondar
+from `EntregaJa.pedido`;
+
+-- Exemplo 3: Calcular o valor do pedido após aplicar o cupom de desconto (taxa - desconto/100 * taxa)
+
+select
+pedido_id,
+taxa_entrega,
+cupom_desconto,
+round(taxa_entrega - (cupom_desconto/100) * taxa_entrega,2) as taxa_com_desconto
+from `EntregaJa.pedido`;
+
+---------------------------------------------------------
+--OPERADORES DE COMPARACAÇÃO
+---------------------------------------------------------
+-- Exemplo 4: Verificar quais itens tem preço unitário maior que 50 reais
+
+select
+pedido_item_id,
+preco_unitario,
+preco_unitario > 50 as item_caro
+from `EntregaJa.pedido_itens`
+order by preco_unitario desc;
+
+-- Exemplo 5: Identificar pedidos com tempo de entrega igual ou menor a 40 minutos (entrega rápida)
+
+select 
+pedido_id,
+tempo_entrega_min,
+tempo_entrega_min <= 40 as entrega_rapida
+from `EntregaJa.pedido`
+order by tempo_entrega_min asc;
+
+-- Exemplo 6: Verificar quais pedidos foram pagos com cartão de crédito
+
+select 
+pedido_id,
+forma_pagamento, 
+forma_pagamento = 'Cartão de Crédito' as pagou_cartao
+from `EntregaJa.pedido`;
+
+---------------------------------------------------------
+--OPERADORES LÓGICOS
+---------------------------------------------------------
+-- Exemplo 7: Verificar pedidos com quantidade maior que 1 E preço unitário acima de 40
+
+select
+pedido_item_id,
+quantidade,
+preco_unitario,
+(quantidade > 1) and (preco_unitario > 40) as item_volume_caro
+from `EntregaJa.pedido_itens`;
+
+-- Exemplo 8: Verificar pedidos com entrega gratuita OU entrega demorada (mais de 60 minutos)
+
+select
+pedido_id,
+taxa_entrega,
+tempo_entrega_min,
+(taxa_entrega = 0) or (tempo_entrega_min > 60) as entrega_gratis_ou_demorada
+from `EntregaJa.pedido`;
+
+-- Exemplo 9: Identifcar clientes que NÃO são idosos (idade não superior a 60 anos)
+select
+cliente_id,
+nome,
+idade,
+idade <= 60 as nao_idoso
+from `EntregaJa.clientes_unicos`;
