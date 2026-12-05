@@ -1,0 +1,15 @@
+-- EXEMPLO 01: Selecionar todas as colunas da tabela de restaurantes.
+
+SELECT *
+FROM EntregaJa.restaurantes;
+
+-- EXEMPLO 02: Selecionar o nome e a cidade dos clientes
+
+SELECT nome,
+cidade
+FROM EntregaJa.clientes_unicos;
+
+-- EXEMPLO 03: Selecionar o nome e o veículo dos entregadores
+SELECT nome,
+veiculo
+FROM EntregaJa.entregadores;
