@@ -1,0 +1,53 @@
+-----------------------------------------------
+-- WHERE
+-----------------------------------------------
+-- Exemplo 1: Filtrar clientes Premium com mais de 40 anos
+
+select
+cliente_id,
+nome,
+idade,
+plano
+from `EntregaJa.clientes_unicos`
+where idade >40 and plano = "Premium"
+limit 50;
+
+-----------------------------------------------
+-- Parte 2 - IF (Decisão Binária)
+-----------------------------------------------
+-- Exemplo 2: Classificar pedidos com entrega grátis ou paga
+
+select
+pedido_id,
+taxa_entrega,
+if (taxa_entrega = 0, "Grátis", "Paga") as tipo_entrega
+from `EntregaJa.pedido`;
+
+-----------------------------------------------
+-- CASE (Múltiplas condições)
+-----------------------------------------------
+-- Exemplo 3: Classificar clientes em faixas etárias
+
+select
+cliente_id,
+nome,
+idade,
+case 
+  when idade < 25 then "Jovem"
+  when idade < 60 then "Adulto"
+  else "Idoso"
+end as faixa_idade
+from `EntregaJa.clientes_unicos`;
+
+-----------------------------------------------
+--COALESTE
+-----------------------------------------------
+-- Exemplo 4: Substituir comentários vazios por texto padrão
+
+select
+avaliacao_id,
+pedido_id,
+nota,
+COALESCE(comentario, "Sem comentário") as comentario
+from `EntregaJa.avaliacoes`
+where comentario is null;
